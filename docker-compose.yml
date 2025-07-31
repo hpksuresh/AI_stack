@@ -1,0 +1,43 @@
+version: "3.9"
+
+networks:
+  ai-net:
+    driver: bridge
+
+volumes:
+  quantum_core:
+  quantum_anneal:
+  embed_data:
+  agent_data:
+
+services:
+  quantum-core:
+    build: ./quantum-core
+    container_name: quantum-core
+    networks: [ai-net]
+    ports: ["8090:8090"]
+    volumes: [quantum_core:/app]
+    restart: unless-stopped
+
+  quantum-anneal:
+    build: ./quantum-anneal
+    container_name: quantum-anneal
+    networks: [ai-net]
+    ports: ["8091:8091"]
+    volumes: [quantum_anneal:/app]
+    restart: unless-stopped
+
+  embed-server:
+    build: ./embed-server
+    container_name: embed-server
+    networks: [ai-net]
+    ports: ["80:80"]
+    volumes: [embed_data:/app]
+    restart: unless-stopped
+
+  agent-hub:
+    build: ./agent-hub
+    container_name: agent-hub
+    networks: [ai-net]
+    volumes: [agent_data:/app]
+    restart: unless-stopped
